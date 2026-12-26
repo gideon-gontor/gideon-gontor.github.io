@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, posts, topics } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const topic = topics.find((t) => t.name === post.data.topic);
+const sections = headings.filter((h) => h.depth === 2);
+---
+<Base title={post.data.title} description={post.data.description} type="article">
+  <div class="wrap article">
+    <header class="article-head">
+      <h1>{post.data.title}</h1>
+      <p class="lede">{post.data.description}</p>
+      <p class="soft">
+        <time datetime={post.data.published.toISOString().slice(0, 10)}>{formatDate(post.data.published)}</time>, in <a href={`/topics/${topic?.slug}/`}>{post.data.topic}</a>. About {post.data.minutes} {post.data.minutes === 1 ? 'minute' : 'minutes'} to read.
+      </p>
+    </header>
+    <article class="prose"><Content /></article>
+    {sections.length > 1 && (
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ul>{sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+    <footer class="article-foot">
+      <p>Microsoft changes products and licensing often. Check the current documentation before you use any of this in production.</p>
+      <p><a href="/blog/">All articles</a></p>
+    </footer>
+  </div>
+</Base>

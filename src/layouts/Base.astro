@@ -1,0 +1,80 @@
+---
+import '../theme/index.css';
+import { nav, site } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+}
+const { title, description = site.description, noindex = false, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: notes on the Microsoft cloud`;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title={`${site.name}: articles`} href="/rss.xml" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={new URL(site.portrait, Astro.site)} />
+  <meta name="twitter:card" content="summary" />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <script is:inline>
+    // Runs before first paint so a dark-theme reader never sees a white flash.
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch { /* storage blocked: use the system setting */ }
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">{site.name}</a>
+      <nav aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button">Dark</button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>I work at Microsoft, but this is my own site. The views are mine and nothing here is official Microsoft guidance.</p>
+      <ul>
+        <li><a href={site.github}>GitHub</a></li>
+        <li><a href={site.linkedin}>LinkedIn</a></li>
+        <li><a href="/rss.xml">RSS</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    const toggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+    const root = document.documentElement;
+    const label = (): void => {
+      if (toggle) toggle.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark';
+      toggle?.setAttribute('aria-label', `Switch to ${root.dataset.theme === 'dark' ? 'light' : 'dark'} theme`);
+    };
+    label();
+    toggle?.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch { /* storage blocked: the choice lasts for this page only */ }
+      label();
+    });
+  </script>
+</body>
+</html>

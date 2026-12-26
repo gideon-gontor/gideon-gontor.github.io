@@ -1,0 +1,12 @@
+---
+import { countLabel, posts, topics } from '../lib/content';
+const articles = await posts();
+---
+<ul class="entries">
+  {topics.map((t) => (
+    <li>
+      <a href={`/topics/${t.slug}/`}>{t.name}</a>
+      <p class="soft">{t.description} {countLabel(articles.filter((a) => a.data.topic === t.name).length)}.</p>
+    </li>
+  ))}
+</ul>

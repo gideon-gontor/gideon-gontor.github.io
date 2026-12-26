@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { countLabel, posts, topics } from '../../lib/content';
+const articles = await posts();
+---
+<Base title="Articles" description="Articles by Gideon Gontor on Power Platform, AI and Copilot, Azure, Dynamics 365 and governance.">
+  <div class="wrap page-head"><h1>Articles</h1></div>
+  <section class="wrap section" style="padding-top:0">
+    <div class="filters">
+      <label for="search">Search<input id="search" type="search" placeholder="Try MCP or environments" /></label>
+      <label for="topic-filter">Topic
+        <select id="topic-filter"><option value="">All topics</option>{topics.map((t) => <option>{t.name}</option>)}</select>
+      </label>
+    </div>
+    <p id="results" role="status" class="result-count soft">{countLabel(articles.length)}</p>
+    <PostList posts={articles} />
+    <p id="empty" hidden>Nothing matches that. Try a shorter search, or set the topic back to all.</p>
+  </section>
+  <script>
+    import { filterPosts } from '../../lib/filter';
+    filterPosts();
+  </script>
+</Base>

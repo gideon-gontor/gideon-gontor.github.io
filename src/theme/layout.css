@@ -1,0 +1,37 @@
+/* Header and footer */
+.site-header { background: var(--jacket); color: #fff; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 10px; }
+.site-header a { color: #fff; text-decoration: none; padding-block: 10px; }
+.site-header a:hover, .site-header a[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
+.site-header :focus-visible, .site-footer :focus-visible, .hero :focus-visible { outline-color: #fff; }
+.brand { font-weight: 700; font-size: 1.15rem; margin-right: auto; }
+.site-header nav { display: flex; gap: 24px; }
+.theme-toggle { min-width: 74px; min-height: 40px; background: none; border: 1px solid #ffffff73; border-radius: 4px; cursor: pointer; font-size: .92rem; }
+.theme-toggle:hover { background: #ffffff1f; }
+.site-footer { background: var(--jacket); color: #d5d8e2; }
+.site-footer .wrap { padding-block: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; }
+.site-footer p { max-width: 46ch; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.site-footer a { color: #fff; }
+
+/* Hero: the band repeats the photo's own backdrop, so the portrait has no visible edge */
+.hero { background: linear-gradient(90deg, var(--backdrop-dark), #5d6470 45%, var(--backdrop-light) 78%); color: #fff; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 12px; }
+.hero-text { padding-block: clamp(44px, 7vw, 96px); display: grid; gap: 22px; align-self: center; }
+.hero-text p { font-size: 1.18rem; max-width: 46ch; }
+.hero-text a { color: #fff; }
+.hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.button { background: #fff; color: var(--jacket) !important; font-weight: 650; text-decoration: none; padding: 13px 22px; border-radius: 4px; }
+.button:hover { background: #e4e6ea; }
+.hero img {
+  width: 100%; max-width: 540px; justify-self: end;
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 95%, transparent), linear-gradient(transparent 4%, #000 34%);
+  mask-composite: intersect;
+}
+@media (max-width: 720px) {
+  .site-header nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: 10px; }
+  .hero { background: linear-gradient(var(--backdrop-dark), #59606c 55%, var(--backdrop-light) 82%); }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-text { padding-bottom: 0; }
+  .hero img { justify-self: center; width: min(100%, 400px); margin-top: -28px; }
+}

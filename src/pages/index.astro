@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import TopicList from '../components/TopicList.astro';
+import { posts } from '../lib/content';
+import { site } from '../site';
+const latest = (await posts()).slice(0, 5);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Hello, I'm Gideon. I write about building on the Microsoft cloud.</h1>
+        <p>I'm a Cloud Solution Architect at Microsoft. Most of my work is Power Platform, Copilot and Azure, and the governance that stops them getting out of hand.</p>
+        <div class="hero-links">
+          <a class="button" href="/blog/">Read the articles</a>
+          <a href="/about/">More about me</a>
+        </div>
+      </div>
+      <img src={site.portrait} alt="Gideon Gontor, smiling, in a navy jacket and white shirt" width="800" height="800" fetchpriority="high" />
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-head"><h2>Latest articles</h2><a href="/rss.xml">Follow by RSS</a></div>
+    <PostList posts={latest} heading="h3" />
+  </section>
+  <section class="panel">
+    <div class="wrap section">
+      <div class="section-head"><h2>What I write about</h2></div>
+      <TopicList />
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-head"><h2>Code on GitHub</h2></div>
+    <p class="lede" style="margin-bottom:28px">I've just set these repositories up, so there's nothing in them yet. Samples will go here as I write them.</p>
+    <ProjectList />
+  </section>
+</Base>

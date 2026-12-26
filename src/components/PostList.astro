@@ -1,0 +1,22 @@
+---
+import { formatDate, type Post } from '../lib/content';
+
+interface Props {
+  posts: Post[];
+  /** Heading level for titles: h3 under a section heading, h2 straight under the page title. */
+  heading?: 'h2' | 'h3';
+}
+const { posts, heading: Heading = 'h2' } = Astro.props;
+const searchText = ({ data }: Post): string => [data.title, data.description, data.topic, ...data.tags].join(' ').toLowerCase();
+---
+<ul class="post-list">
+  {posts.map((post) => (
+    <li data-post data-topic={post.data.topic} data-search={searchText(post)}>
+      <time datetime={post.data.published.toISOString().slice(0, 10)}>{formatDate(post.data.published)}</time>
+      <div>
+        <Heading><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
+        <p class="soft">{post.data.description}</p>
+      </div>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,12 @@
+---
+import { projects } from '../lib/content';
+import { site } from '../site';
+---
+<ul class="entries">
+  {projects.map((p) => (
+    <li>
+      <a href={`${site.github}/${p.repo}`}>{p.title}</a>
+      <p class="soft">{p.description}</p>
+    </li>
+  ))}
+</ul>

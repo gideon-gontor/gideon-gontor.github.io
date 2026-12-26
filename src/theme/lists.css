@@ -1,0 +1,23 @@
+/* Article lists: rows, with the date in its own column */
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 4px 24px; padding-block: 24px; border-top: 1px solid var(--line); }
+.post-list li:last-child { border-bottom: 1px solid var(--line); }
+.post-list time { color: var(--soft); padding-top: .15em; }
+.post-list h2, .post-list h3 { font-size: 1.35rem; }
+.post-list a { color: var(--ink); text-decoration: none; }
+.post-list a:hover { color: var(--link); text-decoration: underline; }
+.post-list p { max-width: 62ch; margin-top: 6px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 22px; }
+
+/* Topics and projects share a definition-style grid */
+.panel { background: var(--panel); }
+.entries { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px 44px; }
+.entries a { font-weight: 650; font-size: 1.15rem; }
+.entries p { margin-top: 4px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; }
+.filters label { display: grid; gap: 6px; font-weight: 600; flex: 0 1 240px; }
+.filters label:first-child { flex: 1 1 280px; }
+.filters input, .filters select { width: 100%; min-height: 48px; padding: 10px 12px; background: var(--page); border: 1px solid var(--soft); border-radius: 4px; }
+.result-count { margin-bottom: 14px; }
+@media (max-width: 600px) { .post-list li { grid-template-columns: minmax(0, 1fr); } }

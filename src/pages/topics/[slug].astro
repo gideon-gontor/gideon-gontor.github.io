@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { posts, topics } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return topics.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic, articles: all.filter((a) => a.data.topic === topic.name) },
+  }));
+}
+const { topic, articles } = Astro.props;
+---
+<Base title={topic.name} description={topic.description}>
+  <div class="wrap page-head"><a href="/topics/">All topics</a><h1>{topic.name}</h1><p class="lede">{topic.description}</p></div>
+  <section class="wrap section" style="padding-top:0">
+    {articles.length > 0 ? <PostList posts={articles} /> : <p>I haven't written anything on this yet. <a href="/blog/">See all articles</a>.</p>}
+  </section>
+</Base>

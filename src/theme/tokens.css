@@ -1,0 +1,26 @@
+/* Studio Grey: the colours come from the portrait. Grey backdrop, navy jacket, white shirt. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --panel: #eff0f2;
+  --ink: #161d33;
+  --soft: #525a6b;
+  --line: #d3d6dc;
+  --link: #b3311c;
+  --backdrop-dark: #4b515d;
+  --backdrop-light: #7c828e;
+  --jacket: #1a2140;
+  --sans: 'Schibsted Grotesk Variable', system-ui, 'Segoe UI', sans-serif;
+  --serif: 'Source Serif 4 Variable', Georgia, serif;
+  --gutter: max(5vw, 18px);
+  --wide: 1160px;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #14171f;
+  --panel: #1e222c;
+  --ink: #eceef2;
+  --soft: #a9b0be;
+  --line: #353b48;
+  --link: #ff9a80;
+}
