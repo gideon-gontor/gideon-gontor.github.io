@@ -20,3 +20,4 @@ button, input, select { font: inherit; color: inherit; }
 .skip { position: absolute; left: 12px; top: -90px; padding: 12px; background: var(--page); z-index: 5; }
 .skip:focus { top: 12px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

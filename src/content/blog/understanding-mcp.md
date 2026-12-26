@@ -1,5 +1,5 @@
 ---
-title: "Before you put an MCP server in front of company data"
+title: "Before you connect an MCP server to company data"
 description: "What the Model Context Protocol does, where the access checks belong, and why I'd start with one read-only tool."
 published: 2026-12-26
 topic: "AI & Copilot"

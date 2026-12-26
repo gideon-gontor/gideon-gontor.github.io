@@ -1,13 +1,16 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/gideon-gontor.jpg';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import ProjectList from '../components/ProjectList.astro';
 import TopicList from '../components/TopicList.astro';
 import { posts } from '../lib/content';
-import { site } from '../site';
+import { person, website } from '../lib/structured-data';
 const latest = (await posts()).slice(0, 5);
+const base = Astro.site ?? Astro.url;
 ---
-<Base>
+<Base structuredData={[website(base), person(base)]}>
   <section class="hero">
     <div class="wrap">
       <div class="hero-text">
@@ -18,7 +21,7 @@ const latest = (await posts()).slice(0, 5);
           <a href="/about/">More about me</a>
         </div>
       </div>
-      <img src={site.portrait} alt="Gideon Gontor, smiling, in a navy jacket and white shirt" width="800" height="800" fetchpriority="high" />
+      <Image src={portrait} alt="Gideon Gontor, smiling, in a navy jacket and white shirt" widths={[400, 540, 800]} sizes="(max-width: 720px) 400px, 540px" loading="eager" fetchpriority="high" />
     </div>
   </section>
   <section class="wrap section">

@@ -19,7 +19,7 @@ npm run build
 npm test
 ```
 
-`npm test` opens every built page and fails on a broken internal link.
+`npm test` opens every built page and fails on a broken internal link, a missing or duplicate title or description, invalid structured data, or an outside link that doesn't open in a new tab.
 
 ## Write an article
 
@@ -38,6 +38,14 @@ The theme is called Studio Grey, after the backdrop in my photo. It lives in `sr
 - `prose.css`: article pages
 
 Name, description and social links are in `src/site.ts`.
+
+## Search and sharing
+
+Each page gets its title, description, canonical link and share tags from `src/components/Seo.astro`. `src/lib/structured-data.ts` holds the schema.org data. The front matter `title` and `description` are what Google and LinkedIn show, so keep the title under about 60 characters and the description between 50 and 160. Add `updated: YYYY-MM-DD` when you revise an article; the sitemap picks it up.
+
+`public/share.png` (1200 x 630) is the picture shown when someone shares a link.
+
+Links to other sites open in a new tab. In articles that happens by itself; in `.astro` pages use the `ExternalLink` component.
 
 ## Deploy
 

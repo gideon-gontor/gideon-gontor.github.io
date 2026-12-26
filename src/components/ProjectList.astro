@@ -1,11 +1,12 @@
 ---
 import { projects } from '../lib/content';
 import { site } from '../site';
+import ExternalLink from './ExternalLink.astro';
 ---
 <ul class="entries">
   {projects.map((p) => (
     <li>
-      <a href={`${site.github}/${p.repo}`}>{p.title}</a>
+      <ExternalLink href={`${site.github}/${p.repo}`}>{p.title}</ExternalLink>
       <p class="soft">{p.description}</p>
     </li>
   ))}

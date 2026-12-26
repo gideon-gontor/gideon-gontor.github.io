@@ -1,0 +1,9 @@
+---
+interface Props {
+  href: string;
+  /** Set for links to my own profiles, so search engines tie them to this site. */
+  me?: boolean;
+}
+const { href, me = false } = Astro.props;
+---
+<a href={href} target="_blank" rel={me ? 'me noopener' : 'noopener'}><slot /><span class="sr-only"> (opens in a new tab)</span></a>
