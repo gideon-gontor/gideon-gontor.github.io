@@ -1,6 +1,8 @@
 # gideon-gontor.github.io
 
-My personal site: https://gideon-gontor.github.io. It's built with [Astro](https://astro.build) and hosted on GitHub Pages.
+My personal site is now at https://gontor.co.uk, on WordPress. Every address on https://gideon-gontor.github.io forwards to the same address there.
+
+This repository still holds the [Astro](https://astro.build) version it came from. The workflow builds it, then `scripts/build-redirects.mjs` turns each page into a forwarding page and publishes only those. New articles go in WordPress.
 
 ## Run it locally
 
@@ -49,6 +51,6 @@ Links to other sites open in a new tab. In articles that happens by itself; in `
 
 ## Deploy
 
-Push to `main`. `.github/workflows/pages.yml` checks, builds and publishes the site. Pages must be set to **GitHub Actions** under Settings > Pages > Source.
+Push to `main`. `.github/workflows/pages.yml` checks and builds the site, runs `npm run redirects` and publishes the `redirects` folder. Pages must be set to **GitHub Actions** under Settings > Pages > Source.
 
-To move to another domain, change `site` in `astro.config.mjs` as well as the Pages custom domain setting.
+To publish the Astro site itself again, take the `npm run redirects` step out of the workflow and change the upload path back to `dist`.
