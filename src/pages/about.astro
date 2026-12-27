@@ -9,17 +9,17 @@ import { site } from '../site';
 const base = Astro.site ?? Astro.url;
 const profile = { '@type': 'ProfilePage', mainEntity: { ...person(base), image: new URL(portrait.src, base).href } };
 ---
-<Base title="About" description="Gideon Gontor is a Cloud Solution Architect at Microsoft who works on Power Platform, AI, Azure and governance." structuredData={[profile]}>
+<Base title="About" description="Gideon Gontor works on Power Platform, AI, Azure and governance. What this site is for, and how to get in touch." structuredData={[profile]}>
   <section class="wrap about">
     <div>
       <h1>About me</h1>
       <div class="prose">
-        <p>I'm Gideon Gontor, a Cloud Solution Architect at Microsoft. I work with Power Platform, AI, Azure and Dynamics 365.</p>
-        <p>A lot of the job is taking something the cloud can do and working out how a business would actually use it. That means the apps themselves, and also the parts people tend to leave until late: how changes get from development to production, who has access, and what the AI is allowed to touch.</p>
+        <p>I'm Gideon Gontor. I work with Power Platform, AI, Azure and Dynamics 365.</p>
+        <p>A lot of my work is taking something the cloud can do and working out how a business would actually use it. That means the apps themselves, and also the parts people tend to leave until late: how changes get from development to production, who has access, and what the AI is allowed to touch.</p>
         <p>I keep this site for articles, patterns I reuse and demos. When I explain how to do something, I try to say what you need before you start and what you give up by doing it that way.</p>
         <h2>Get in touch</h2>
         <p>I'm on <ExternalLink href={site.linkedin} me>LinkedIn</ExternalLink>, and my code is on <ExternalLink href={site.github} me>GitHub</ExternalLink>.</p>
-        <p>These are my own views. They aren't necessarily Microsoft's.</p>
+        <p>The views on this site are my own.</p>
       </div>
     </div>
     <Image src={portrait} alt="Gideon Gontor" widths={[320, 480, 800]} sizes="(max-width: 640px) 220px, 420px" loading="eager" />

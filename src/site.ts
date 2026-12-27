@@ -1,7 +1,7 @@
 /** Site-wide facts. Change them here and every page follows. */
 export const site = {
   name: 'Gideon Gontor',
-  description: 'Notes on Power Platform, Copilot, Azure and Dynamics 365 by Gideon Gontor, a Cloud Solution Architect at Microsoft.',
+  description: 'Notes on Power Platform, Copilot, Azure and Dynamics 365 by Gideon Gontor, with the governance and ALM to go with them.',
   github: 'https://github.com/gideon-gontor',
   linkedin: 'https://www.linkedin.com/in/ggontor/',
   shareImage: '/share.png',

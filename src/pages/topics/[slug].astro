@@ -16,7 +16,7 @@ const trail = [{ name: 'Home', path: '/' }, { name: 'Topics', path: '/topics/' }
 ---
 <Base
   title={`${topic.name} articles`}
-  description={`Articles on ${topic.name} by Gideon Gontor, a Cloud Solution Architect at Microsoft. ${topic.description}`}
+  description={`Articles on ${topic.name} by Gideon Gontor. ${topic.description}`}
   structuredData={[breadcrumbs(trail, Astro.site ?? Astro.url)]}
 >
   <div class="wrap page-head"><a href="/topics/">All topics</a><h1>{topic.name}</h1><p class="lede">{topic.description}</p></div>

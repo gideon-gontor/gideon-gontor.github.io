@@ -14,8 +14,6 @@ export const person = (base: URL): JsonLd => ({
   '@id': link('/about/#gideon', base),
   name: site.name,
   url: link('/about/', base),
-  jobTitle: 'Cloud Solution Architect',
-  worksFor: { '@type': 'Organization', name: 'Microsoft' },
   knowsAbout: ['Microsoft Power Platform', 'Microsoft Copilot Studio', 'Microsoft Azure', 'Microsoft Dynamics 365', 'Application lifecycle management'],
   sameAs: [site.github, site.linkedin],
 });
